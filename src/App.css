@@ -1,0 +1,89 @@
+/* reset / base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; width: 100%; }
+body { font-family: Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+
+/* ===== wrapper que ocupa toda a viewport (use class, não id) ===== */
+.app-root {
+  min-height: 100vh;           /* garante 100% da altura da viewport */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+/* fundo animado (separei a animação para fácil troca) */
+.background-animated {
+  background: linear-gradient(270deg, #a0a3e4, #4e52d9, #b1a1f0, #928ce8);
+  background-size: 800% 800%;
+  animation: gradientShift 60s linear infinite;
+}
+
+/* animação do gradiente */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* O card precisa ficar no topo do fundo animado */
+.card {
+  position: relative;
+  z-index: 2;                 /* garante que não fique atrás do fundo */
+  width: clamp(300px, 90%, 420px); /* responsivo e nunca muito estreito */
+  background: #ffffffee;     /* leve transparência opcional */
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: stretch;      /* inputs ocupam toda a largura do card */
+}
+
+/* Títulos */
+.card h1, .card h2 { color: #222; margin-bottom: 0.25rem; }
+
+/* Form e inputs */
+.form { display: flex; flex-direction: column; gap: 0.5rem; }
+.card label { font-size: 0.9rem; color: #444; text-align: left; }
+.card input {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #d0d0d0;
+  font-size: 1rem;
+}
+.card input:focus {
+  outline: none;
+  border-color: #646cff;
+  box-shadow: 0 0 0 3px rgba(100,108,255,0.12);
+}
+
+/* Botões */
+.card button {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: none;
+  background: #646cff;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+.card button.secondary {
+  background: #e0e0e0;
+  color: #222;
+}
+.card button:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* Footer / dica */
+.read-the-docs { margin-top: 0.5rem; color: rgba(0,0,0,0.6); font-size: 0.9rem; text-align:center; }
+
+/* fallback para reduzir movimento se usuário prefere reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .background-animated { animation: none; }
+}
